@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pradip Pal | CNC Expert & CAM Programmer</title>
+
+    <!-- Fonts -->
+    <link href="https://db.onlinewebfonts.com/c/746572e611b9b4c64833f527353ffd6c?family=AutopromPro+Black+Rounded"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Three.js & GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Shery.js -->
+    <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css" />
+    <script src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
+
+    <style>
+        /* --- RESET & CUSTOM TAGS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Define Custom Tags as Block Elements */
+        p_root,
+        p_head,
+        p_body,
+        nav_layer,
+        view_hero,
+        view_about,
+        view_services,
+        view_portfolio,
+        view_timeline,
+        view_innovation,
+        view_testimonials,
+        view_blog,
+        action_banner,
+        info_footer,
+        text_group,
+        p_model_container,
+        service_card,
+        project_card,
+        timeline_item,
+        feature_block,
+        testimonial_card,
+        blog_card,
+        ui_button,
+        section_title,
+        section_desc {
+            display: block;
+        }
+
+        /* --- VARIABLES --- */
+        :root {
+            --primary-orange: #FF4A17;
+            --bg-dark: #0F0F0F;
+            --bg-light: #1a1a1a;
+            --card-dark: #1B1B1B;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --border-color: #333333;
+            --font-heading: 'AutopromPro Black Rounded', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --gradient-blur: linear-gradient(135deg, rgba(255, 74, 23, 0.1), transparent);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-orange);
+            border-radius: 4px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: white;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        section_title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, #999);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: var(--font-heading);
+        }
+
+        /* ... existing styles ... */
+
+        timeline_item {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 60px;
+            padding-left: 40px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        timeline_item:hover {
+            transform: translateX(10px);
+        }
+
+        ui_button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-orange);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        ui_button:hover {
+            box-shadow: 0 0 20px rgba(255, 74, 23, 0.4);
+            transform: translateY(-2px);
+            background: transparent;
+            border-color: var(--primary-orange);
+        }
+
+        /* --- LAYOUT SECTIONS --- */
+
+        /* HERO */
+        view_hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            position: relative;
+            z-index: 10;
+        }
+
+        text_group {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        text_group h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        text_group span {
+            color: var(--primary-orange);
+        }
+
+        p_model_container {
+            flex: 1;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            z-index: 1;
+        }
+
+        /* ABOUT */
+        view_about {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--bg-light);
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .about-img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* SERVICES */
+        view_services {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        service_card {
+            background: var(--card-dark);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        service_card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        service_card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* PORTFOLIO SLIDER */
+        view_portfolio {
+            padding: 100px 0;
+            background: transparent;
+            /* Changed from card-dark to show Shery canvas if needed */
+            position: relative;
+            z-index: 5;
+        }
+
+        .portfolio-track {
+            display: flex;
+            gap: 30px;
+            padding: 0 10%;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 50px;
+        }
+
+        .portfolio-track::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        project_card {
+            min-width: 350px;
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            position: relative;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, #000);
+            padding: 30px;
+            transform: translateY(100px);
+            transition: 0.4s;
+            opacity: 0;
+        }
+
+        project_card:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* TIMELINE */
+        view_timeline {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 10%;
+            top: 100px;
+            bottom: 100px;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        timeline_item {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 60px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        timeline_item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-orange);
+        }
+
+        /* INNOVATION / AI */
+        view_innovation {
+            padding: 100px 10%;
+            background: linear-gradient(45deg, #000, #111);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* TESTIMONIALS */
+        view_testimonials {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        testimonial_card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-orange);
+        }
+
+        /* BANNER */
+        action_banner {
+            padding: 80px 10%;
+            background: linear-gradient(90deg, var(--primary-orange), #ff7b57);
+            text-align: center;
+        }
+
+        action_banner h2 {
+            color: black;
+            font-size: 3rem;
+        }
+
+        /* FOOTER */
+        info_footer {
+            padding: 50px 10%;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            view_hero {
+                flex-direction: column;
+                padding-top: 100px;
+                text-align: center;
+                height: auto;
+            }
+
+            text_group h1 {
+                font-size: 2.5rem;
+            }
+
+            p_model_container {
+                position: relative;
+                width: 100%;
+                height: 300px;
+            }
+
+            view_about {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            timeline_item {
+                flex-direction: column;
+                gap: 10px;
+                padding-left: 30px;
+            }
+
+            timeline_item::before {
+                left: -3px;
+            }
+
+            /* Big Footer CTA */
+            .footer-cta {
+                font-family: var(--font-heading);
+                font-size: 8vw;
+                line-height: 0.9;
+                color: transparent;
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+                text-align: center;
+                cursor: default;
+                transition: all 0.5s ease;
+            }
+
+            .footer-cta:hover {
+                color: var(--primary-orange);
+                -webkit-text-stroke: 1px var(--primary-orange);
+            }
+
+            .footer-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 40px;
+                padding-top: 50px;
+                border-top: 1px solid #333;
+                margin-top: 50px;
+            }
+
+            .footer-col h4 {
+                color: white;
+                margin-bottom: 20px;
+                font-size: 1.2rem;
+            }
+
+            .footer-col a {
+                display: block;
+                color: var(--text-secondary);
+                text-decoration: none;
+                margin-bottom: 10px;
+                transition: 0.3s;
+                width: fit-content;
+            }
+
+            /* Cursor Glassmorphism */
+            .mouse-follower {
+                background-color: rgba(255, 255, 255, 0.1) !important;
+                backdrop-filter: blur(5px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                mix-blend-mode: difference;
+                z-index: 9999;
+            }
+
+            /* Tech UI Overlay for Cards */
+            .tech-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 2;
+            }
+
+            .tech-corner {
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                border: 2px solid var(--primary-orange);
+                transition: 0.3s;
+            }
+
+            .tc-tl {
+                top: -1px;
+                left: -1px;
+                border-right: none;
+                border-bottom: none;
+            }
+
+            .tc-tr {
+                top: -1px;
+                right: -1px;
+                border-left: none;
+                border-bottom: none;
+            }
+
+            .tc-bl {
+                bottom: -1px;
+                left: -1px;
+                border-right: none;
+                border-top: none;
+            }
+
+            .tc-br {
+                bottom: -1px;
+                right: -1px;
+                border-left: none;
+                border-top: none;
+            }
+
+            project_card:hover .tech-corner {
+                width: 100%;
+                height: 100%;
+                opacity: 0.5;
+            }
+        }
+
+        /* FOLDER TAB CARD STYLE */
+        .portfolio-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            padding: 0 5%;
+        }
+
+        .folder-card {
+            background-color: #111;
+            border-radius: 20px;
+            border-top-left-radius: 0;
+            position: relative;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: visible;
+            /* Allow tab to stick out if needed */
+            margin-top: 40px;
+            /* Space for tab */
+            border: 1px solid #222;
+        }
+
+        /* The Tab */
+        .folder-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: -1px;
+            width: 200px;
+            height: 40px;
+            background-color: #111;
+            border-radius: 20px 20px 0 0;
+            border: 1px solid #222;
+            border-bottom: none;
+            z-index: 1;
+        }
+
+        /* Fix border overlap */
+        .folder-card::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 198px;
+            /* Slightly less than tab width */
+            height: 2px;
+            background-color: #111;
+            z-index: 2;
+        }
+
+        .folder-content {
+            flex: 1;
+            padding-right: 50px;
+            z-index: 3;
+        }
+
+        .folder-h2 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .folder-h2 span {
+            color: var(--primary-orange);
+        }
+
+        .folder-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .stat-item h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .folder-visual {
+            flex: 0 0 45%;
+            height: 400px;
+            background: radial-gradient(circle at center, rgba(255, 74, 23, 0.2) 0%, transparent 70%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .folder-img-container {
+            width: 90%;
+            height: 90%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: 0.5s ease;
+            background: #000;
+        }
+
+        .folder-card:hover .folder-img-container {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
+        }
+
+        .folder-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: black;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .folder-btn:hover {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .folder-card {
+                flex-direction: column;
+                padding: 30px;
+                border-top-left-radius: 20px;
+                /* Reset for mobile if tab looks weird */
+                margin-top: 0;
+            }
+
+            .folder-card::before,
+            .folder-card::after {
+                display: none;
+                /* Hide tab on mobile for cleaner look */
+            }
+
+            .folder-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+
+            .folder-h2 {
+                font-size: 2.5rem;
+            }
+
+            .folder-visual {
+                width: 100%;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <p_root>
+
+        <!-- HERO SECTION -->
+        <view_hero id="hero">
+            <text_group class="gsap-hero-text">
+                <span>Hello!</span>
+                <h1>I’m Pradip Pal <br> <span
+                        style="color:white; font-size:0.6em; -webkit-text-stroke: 1px white; color:transparent;">Expert
+                        CAM
+                        Programmer</span></h1>
+                <p>Precision Machining • Toolpath Engineering • Advanced Manufacturing</p>
+                <div style="margin-top:20px;">
+                    <ui_button class="magnet-target"
+                        onclick="document.querySelector('view_portfolio').scrollIntoView({behavior: 'smooth'})">
+                        View Work</ui_button>
+                    <ui_button class="magnet-target"
+                        style="background:transparent; border:1px solid white; margin-left:10px;"
+                        onclick="location.href='mailto:contact@example.com'">Hire Me</ui_button>
+                </div>
+            </text_group>
+            <p_model_container id="scene-container"></p_model_container>
+        </view_hero>
+
+        <!-- ABOUT SECTION -->
+        <view_about id="about">
+            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd4953598?auto=format&fit=crop&q=80&w=1000"
+                class="about-img gsap-fade-up" alt="CNC Workshop">
+            <div class="gsap-fade-up">
+                <section_title>About Me</section_title>
+                <p style="margin-bottom:20px;">
+                    I am a precision-focused CNC Mill Expert and CAM Programmer with a unique background in English
+                    Literature.
+                    My workflow blends creative problem solving with industrial rigor. From optimizing cycle times to
+                    implementing
+                    advanced automation in manufacturing, I bridge the gap between traditional machining and modern
+                    efficiency.
+                </p>
+                <ul style="color:var(--text-secondary); list-style:none; line-height:2;">
+                    <li>✓ Mastercam & SolidWorks Expert</li>
+                    <li>✓ 3D Surface Toolpath Strategy</li>
+                    <li>✓ Production Optimization</li>
+                    <li>✓ Advanced Manufacturing Enthusiast</li>
+                </ul>
+            </div>
+        </view_about>
+
+        <!-- SERVICES SECTION REMOVED -->
+
+        <!-- PORTFOLIO -->
+        <!-- HALO STYLE PORTFOLIO -->
+        <view_portfolio id="view_portfolio">
+            <div style="padding: 0 5%; margin-bottom: 80px;">
+                <section_title>Selected Works</section_title>
+            </div>
+
+
+            <!-- FOLDER STYLE HTML -->
+            <div class="portfolio-stack">
+
+                <!-- Project 1 -->
+                <div class="folder-card gsap-fade-up">
+                    <div class="folder-content">
+                        <span
+                            style="color:var(--primary-orange); display:block; margin-bottom:10px; font-weight:600;">AEROSPACE</span>
+                        <h2 class="folder-h2">Optimized <span>Turbine Blisk</span> Performance</h2>
+                        <p>Reduced machining cycle time by 40% while maintaining sub-micron tolerances on Inconel 718.
+                        </p>
+
+                        <a href="#" class="folder-btn magnet-target">View Case Study <span>→</span></a>
+
+                        <div class="folder-stats">
+                            <div class="stat-item">
+                                <h4>Material</h4>
+                                <p>Inconel 718</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Machine</h4>
+                                <p>5-Axis VMC</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="folder-visual">
+                        <div class="folder-img-container">
+                            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1200"
+                                class="project-img" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="folder-card gsap-fade-up">
+                    <div class="folder-content">
+                        <span
+                            style="color:var(--primary-orange); display:block; margin-bottom:10px; font-weight:600;">AUTOMOTIVE</span>
+                        <h2 class="folder-h2">High-Speed <span>Mold Core</span> Milling</h2>
+                        <p>Achieved mirror finish on H13 steel without manual polishing, increasing production
+                            throughput.</p>
+
+                        <a href="#" class="folder-btn magnet-target">View Case Study <span>→</span></a>
+
+                        <div class="folder-stats">
+                            <div class="stat-item">
+                                <h4>Material</h4>
+                                <p>H13 Steel</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Strategy</h4>
+                                <p>Hard Milling</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="folder-visual">
+                        <div class="folder-img-container">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200"
+                                class="project-img" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="folder-card gsap-fade-up">
+                    <div class="folder-content">
+                        <span
+                            style="color:var(--primary-orange); display:block; margin-bottom:10px; font-weight:600;">ROBOTICS</span>
+                        <h2 class="folder-h2">Lightweight <span>Arm Actuator</span></h2>
+                        <p>Advanced loop-milling strategies to reduce weight by 25% for high-speed robotic applications.
+                        </p>
+
+                        <a href="#" class="folder-btn magnet-target">View Case Study <span>→</span></a>
+
+                        <div class="folder-stats">
+                            <div class="stat-item">
+                                <h4>Material</h4>
+                                <p>Alu 7075</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Focus</h4>
+                                <p>Lightweighting</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="folder-visual">
+                        <div class="folder-img-container">
+                            <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&q=80&w=1200"
+                                class="project-img" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TIMELINE -->
+            <view_timeline>
+                <section_title>Experience</section_title>
+                <div class="timeline-line"></div>
+
+                <timeline_item class="gsap-fade-left">
+                    <h4 style="color:var(--primary-orange); min-width:140px;">Sep 2025 - Present</h4>
+                    <div>
+                        <h3>Mastercam Programmer</h3>
+                        <p>Specializing in advanced toolpath creation and CNC programming using Mastercam.</p>
+                    </div>
+                </timeline_item>
+
+                <timeline_item class="gsap-fade-left">
+                    <h4 style="color:var(--primary-orange); min-width:140px;">Mid 2024 - Sep 2025</h4>
+                    <div>
+                        <h3>Die & Mold Specialist</h3>
+                        <p>Expertise in machining complex dies and molds, focusing on surface finish and accuracy.</p>
+                    </div>
+                </timeline_item>
+
+                <timeline_item class="gsap-fade-left">
+                    <h4 style="color:var(--primary-orange); min-width:140px;">2023 - Mid 2024</h4>
+                    <div>
+                        <h3>VMC Operator (Tool Room)</h3>
+                        <p>Operated VMC machines in a high-precision tool room environment.</p>
+                    </div>
+                </timeline_item>
+
+                <timeline_item class="gsap-fade-left">
+                    <h4 style="color:var(--primary-orange); min-width:140px;">2022 - Jan 2023</h4>
+                    <div>
+                        <h3>CNC Operator</h3>
+                        <p>Started career operating CNC machines, learning fundamentals of machining and setup.</p>
+                    </div>
+                </timeline_item>
+            </view_timeline>
+
+            <!-- INNOVATION -->
+            <view_innovation>
+                <h2 style="font-size:3rem; margin-bottom:20px;">Future Manufacturing</h2>
+                <p style="max-width:600px; margin:0 auto; font-size:1.2rem;">
+                    Combining the precision of CNC with advanced programming strategies.
+                    Automating the path from CAD to Part.
+                </p>
+                <ui_button class="magnet-target" style="margin-top:30px; background:white; color:black;">Explore
+                    Insights
+                </ui_button>
+            </view_innovation>
+
+            <!-- HALO LAB STYLE MINIMAL FOOTER -->
+            <div style="background: #050505; padding: 100px 5% 50px 5%; overflow: hidden; position: relative;">
+
+                <!-- Big CTA -->
+                <div style="text-align: center; margin-bottom: 150px; position: relative;">
+                    <p style="margin-bottom: 20px; font-size: 1rem; color: var(--primary-orange); letter-spacing: 2px;">
+                        READY TO START?</p>
+                    <h2 class="footer-cta shery-text"
+                        style="font-size: 6vw; line-height: 1.1; max-width: 90%; margin: 0 auto;">LET'S WORK<br>TOGETHER
+                    </h2>
+
+                    <!-- Floating circular button -->
+                    <div class="magnet-target" style="
+                    position: absolute; 
+                    top: 50%; 
+                    left: 50%; 
+                    transform: translate(-50%, -50%); 
+                    width: 150px; 
+                    height: 150px; 
+                    background: var(--primary-orange); 
+                    border-radius: 50%; 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: center; 
+                    color: white; 
+                    font-weight: bold; 
+                    cursor: pointer;
+                    z-index: 10;" onclick="location.href='mailto:contact@example.com'">
+                        EMAIL ME
+                    </div>
+                </div>
+
+                <!-- Minimal Bottom Bar -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #333; padding-top: 50px; flex-wrap: wrap; gap: 20px;">
+
+                    <!-- Copyright -->
+                    <div style="color: #666; font-family: 'Inter', sans-serif; font-size: 0.9rem;">
+                        &copy; 2024 Pradip Pal. All Rights Reserved.
+                    </div>
+
+                    <!-- Minimal Socials -->
+                    <div style="display: flex; gap: 30px;">
+                        <a href="#" class="magnet-target" style="color: white; text-decoration: none;">LinkedIn</a>
+                        <a href="#" class="magnet-target" style="color: white; text-decoration: none;">Instagram</a>
+                        <a href="#" class="magnet-target" style="color: white; text-decoration: none;">Twitter</a>
+                    </div>
+
+                    <!-- Contact Info Minimal -->
+                    <div style="text-align: right; color: #888; font-size: 0.9rem;">
+                        <p>contact@pradippal.com</p>
+                        <p>+91 98765 43210</p>
+                        <p>Kolkata, India</p>
+                    </div>
+                </div>
+            </div>
+
+    </p_root>
+
+    <script>
+        // --- THREE.JS SCENE SETUP ---
+        const initThreeJS = () => {
+            const container = document.getElementById('scene-container');
+            const scene = new THREE.Scene();
+
+            // Camera
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            // Geometries (Abstract Industrial Shapes)
+            const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 100, 16);
+            // Wireframe material for "blueprint" look
+            const material = new THREE.MeshBasicMaterial({
+                color: 0xFF4A17,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.3
+            });
+            const torusKnot = new THREE.Mesh(geometry, material);
+            scene.add(torusKnot);
+
+            // Add some floating particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 200;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xffffff
+            });
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Animation Loop
+            const animate = () => {
+                requestAnimationFrame(animate);
+                torusKnot.rotation.x += 0.005;
+                torusKnot.rotation.y += 0.005;
+                particlesMesh.rotation.y -= 0.002;
+                renderer.render(scene, camera);
+            };
+            animate();
+
+            // Resize Handler
+            window.addEventListener('resize', () => {
+                if (container) {
+                    camera.aspect = container.clientWidth / container.clientHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                }
+            });
+        }
+
+        // --- GSAP ANIMATIONS ---
+        const initGSAP = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Init Animation
+            gsap.from(".gsap-hero-text > *", {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+
+            // Fade Up Elements
+            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1
+                });
+            });
+
+            // Service Cards Stagger
+            gsap.from(".gsap-card", {
+                scrollTrigger: {
+                    trigger: "view_services",
+                    start: "top 75%",
+                },
+                y: 100,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: "back.out(1.7)"
+            });
+
+            // Timeline Items
+            gsap.utils.toArray('.gsap-fade-left').forEach(element => {
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                    },
+                    x: -50,
+                    opacity: 0,
+                    duration: 0.8
+                });
+            });
+        }
+
+        // Initialize Everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            initGSAP();
+
+            // --- SHERY.JS INIT ---
+            // Wait for Shery to load if script is async, though here it's blocking so it should be fine
+            // We need to disable default cursor for the follower to work best
+            Shery.mouseFollower({
+                skew: true,
+                ease: "cubic-bezier(0.23, 1, 0.320, 1)",
+                duration: 1,
+            });
+
+            Shery.makeMagnet(".magnet-target", {
+                ease: "cubic-bezier(0.23, 1, 0.320, 1)",
+                duration: 1,
+            });
+
+            Shery.textAnimate(".shery-text", {
+                style: 1,
+                y: 10,
+                delay: 0.1,
+                duration: 2,
+                ease: "cubic-bezier(0.23, 1, 0.320, 1)",
+                multiplier: 0.1,
+            });
+
+            // Fix for Shery.js interfering with Three.js canvas potentially? 
+            // Usually fine, but ensure z-index of cursor is high.
+
+            // Image Effects (Liquid Distortion)
+            Shery.imageEffect(".project-img", {
+                style: 5, // Liquid effect
+                // debug: true, // Uncomment to tune effects
+                config: {
+                    "a": { "value": 2, "range": [0, 30] },
+                    "b": { "value": 0.75, "range": [-1, 1] },
+                    "zindex": { "value": 1, "range": [-9999999, 9999999] },
+                    "aspect": { "value": 0.7272749932567818 },
+                    "ignoreShapeAspect": { "value": true },
+                    "shapePosition": { "value": { "x": 0, "y": 0 } },
+                    "shapeScale": { "value": { "x": 0.5, "y": 0.5 } },
+                    "scrollType": { "value": 0 },
+                    "geoVertex": { "range": [1, 64], "value": 1 },
+                    "noEffectGooey": { "value": false },
+                    "onMouse": { "value": 1 },
+                    "noise_speed": { "value": 0.2, "range": [0, 10] },
+                    "metaball": { "value": 0.2, "range": [0, 2] },
+                    "discard_threshold": { "value": 0.5, "range": [0, 1] },
+                    "antialias_threshold": { "value": 0.002, "range": [0, 0.1] },
+                    "noise_height": { "value": 0.5, "range": [0, 2] },
+                    "noise_scale": { "value": 10, "range": [0, 100] }
+                }
+            });
+        });
+
+    </script>
+
+</body>
+
+</html>
